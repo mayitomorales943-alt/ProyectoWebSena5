@@ -3,7 +3,7 @@
 
 class Database {
     private $host = "localhost";
-    private $db_name = "inventory_db";
+    private $db_name = "educational_db";
     private $username = "root";
     private $password = "";
     private $charset = "utf8mb4";

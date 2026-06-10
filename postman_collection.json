@@ -1,53 +1,16 @@
 {
 	"info": {
 		"_postman_id": "7bf31742-88ad-48b4-934c-687eb8f16c14",
-		"name": "Inventario API - SENA",
-		"description": "Colección de peticiones Postman para probar el sistema de inventario de Productos y Categorías. Diseñada para cumplir con la evidencia GA7-220501096-AA5-EV04.",
+		"name": "Plataforma Educativa API - SENA",
+		"description": "Colección de peticiones Postman para probar la API de la plataforma educativa (Usuarios y Cursos). Diseñada para cumplir con la evidencia GA7-220501096-AA5-EV04.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "Categorías",
+			"name": "Usuarios (Autenticación y Perfil)",
 			"item": [
 				{
-					"name": "Listar Categorías",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/categories",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"categories"
-							]
-						},
-						"description": "Obtiene la lista completa de categorías en la base de datos."
-					},
-					"response": []
-				},
-				{
-					"name": "Obtener Categoría por ID",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/categories/1",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"categories",
-								"1"
-							]
-						},
-						"description": "Obtiene los detalles de una única categoría pasando su ID en la URL."
-					},
-					"response": []
-				},
-				{
-					"name": "Crear Categoría",
+					"name": "Registrar Usuario",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -59,23 +22,72 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Deportes\",\n    \"description\": \"Artículos deportivos, ropa para ejercicio y accesorios.\"\n}"
+							"raw": "{\n    \"name\": \"Carlos Pérez\",\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"carlos123\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/categories",
+							"raw": "{{base_url}}/users/register",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories"
+								"users",
+								"register"
 							]
 						},
-						"description": "Registra una nueva categoría en el sistema. El nombre es obligatorio y debe ser único."
+						"description": "Registra un nuevo usuario en la plataforma con contraseña cifrada."
 					},
 					"response": []
 				},
 				{
-					"name": "Actualizar Categoría",
+					"name": "Iniciar Sesión (Login)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"carlos123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"login"
+							]
+						},
+						"description": "Inicia sesión validando las credenciales contra la base de datos."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Perfil por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"2"
+							]
+						},
+						"description": "Obtiene la información pública del perfil del usuario por su ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Perfil (Nombre y Contraseña)",
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -87,85 +99,95 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Deportes y Recreación\",\n    \"description\": \"Artículos para deportes y actividades al aire libre.\"\n}"
+							"raw": "{\n    \"name\": \"Carlos Pérez Modificado\",\n    \"password\": \"nuevaclave123\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/categories/4",
+							"raw": "{{base_url}}/users/3",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories",
-								"4"
+								"users",
+								"3"
 							]
 						},
-						"description": "Actualiza el nombre y/o la descripción de una categoría existente."
+						"description": "Permite al usuario personalizar su nombre y cambiar su contraseña (se vuelve a cifrar)."
 					},
 					"response": []
 				},
 				{
-					"name": "Eliminar Categoría",
+					"name": "Login con Nueva Contraseña",
 					"request": {
-						"method": "DELETE",
-						"header": [],
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"nuevaclave123\"\n}"
+						},
 						"url": {
-							"raw": "{{base_url}}/categories/4",
+							"raw": "{{base_url}}/users/login",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories",
-								"4"
+								"users",
+								"login"
 							]
 						},
-						"description": "Elimina una categoría del sistema siempre y cuando no tenga productos asociados (debido a la clave foránea)."
+						"description": "Valida que el cambio de contraseña se haya realizado correctamente intentando iniciar sesión con la nueva clave."
 					},
 					"response": []
 				}
 			]
 		},
 		{
-			"name": "Productos",
+			"name": "Cursos",
 			"item": [
 				{
-					"name": "Listar Productos",
+					"name": "Listar Cursos",
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/products",
+							"raw": "{{base_url}}/courses",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products"
+								"courses"
 							]
 						},
-						"description": "Obtiene la lista completa de productos junto con los detalles de su categoría."
+						"description": "Obtiene la lista completa de cursos en la plataforma."
 					},
 					"response": []
 				},
 				{
-					"name": "Obtener Producto por ID",
+					"name": "Obtener Curso por ID",
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/products/1",
+							"raw": "{{base_url}}/courses/1",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products",
+								"courses",
 								"1"
 							]
 						},
-						"description": "Obtiene la información de un producto específico mediante su ID."
+						"description": "Obtiene los detalles de un curso en particular pasando su ID."
 					},
 					"response": []
 				},
 				{
-					"name": "Crear Producto",
+					"name": "Crear Curso",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -177,23 +199,23 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Balón de Fútbol N°5\",\n    \"description\": \"Balón de fútbol profesional de cuero sintético.\",\n    \"price\": 120000.00,\n    \"stock\": 30,\n    \"category_id\": 3\n}"
+							"raw": "{\n    \"title\": \"Patrones de Diseño de Software\",\n    \"description\": \"Curso sobre patrones de diseño creacionales, estructurales y de comportamiento.\",\n    \"duration_hours\": 35,\n    \"instructor\": \"Juan Pérez\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/products",
+							"raw": "{{base_url}}/courses",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products"
+								"courses"
 							]
 						},
-						"description": "Crea un producto en el sistema, validando que el precio y el stock sean correctos y que la categoría exista."
+						"description": "Registra un nuevo curso en la plataforma educativa."
 					},
 					"response": []
 				},
 				{
-					"name": "Actualizar Producto",
+					"name": "Actualizar Curso",
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -205,38 +227,38 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Smartphone Samsung Galaxy S23 (Oferta)\",\n    \"description\": \"Teléfono inteligente con 256GB de almacenamiento en promoción.\",\n    \"price\": 3199000.00,\n    \"stock\": 10,\n    \"category_id\": 1\n}"
+							"raw": "{\n    \"title\": \"Patrones de Diseño de Software Avanzado\",\n    \"description\": \"Curso detallado de patrones de diseño avanzados.\",\n    \"duration_hours\": 40,\n    \"instructor\": \"Juan Pérez\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/products/1",
+							"raw": "{{base_url}}/courses/4",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products",
-								"1"
+								"courses",
+								"4"
 							]
 						},
-						"description": "Actualiza la información de un producto existente."
+						"description": "Actualiza la información de un curso existente."
 					},
 					"response": []
 				},
 				{
-					"name": "Eliminar Producto",
+					"name": "Eliminar Curso",
 					"request": {
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/products/5",
+							"raw": "{{base_url}}/courses/4",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products",
-								"5"
+								"courses",
+								"4"
 							]
 						},
-						"description": "Elimina permanentemente un producto de la base de datos."
+						"description": "Elimina permanentemente un curso de la plataforma."
 					},
 					"response": []
 				}
@@ -246,7 +268,7 @@
 			"name": "Pruebas de Validación y Error",
 			"item": [
 				{
-					"name": "Crear Categoría Sin Nombre (Error 400)",
+					"name": "Registro Sin Nombre (Error 400)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -258,15 +280,16 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"\",\n    \"description\": \"Categoría vacía\"\n}"
+							"raw": "{\n    \"name\": \"\",\n    \"email\": \"error@plataforma.com\",\n    \"password\": \"123456\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/categories",
+							"raw": "{{base_url}}/users/register",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories"
+								"users",
+								"register"
 							]
 						},
 						"description": "Prueba de validación: el nombre no puede ser vacío. Retorna 400 Bad Request."
@@ -274,7 +297,7 @@
 					"response": []
 				},
 				{
-					"name": "Crear Categoría Duplicada (Error 409)",
+					"name": "Registro Correo Duplicado (Error 409)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -286,23 +309,24 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Tecnología\",\n    \"description\": \"Duplicando categoría existente\"\n}"
+							"raw": "{\n    \"name\": \"Otro Aprendiz\",\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"abcdef\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/categories",
+							"raw": "{{base_url}}/users/register",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories"
+								"users",
+								"register"
 							]
 						},
-						"description": "Prueba de validación: el nombre de la categoría es único. Retorna 409 Conflict."
+						"description": "Prueba de validación: el correo ya está registrado en la base de datos (por el usuario de prueba). Retorna 409 Conflict."
 					},
 					"response": []
 				},
 				{
-					"name": "Crear Producto Con Precio Negativo (Error 400)",
+					"name": "Login Credenciales Incorrectas (Error 401)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -314,23 +338,24 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Mala Prueba\",\n    \"price\": -50.50,\n    \"stock\": 10,\n    \"category_id\": 1\n}"
+							"raw": "{\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"claveincorrecta\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/products",
+							"raw": "{{base_url}}/users/login",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products"
+								"users",
+								"login"
 							]
 						},
-						"description": "Prueba de validación: el precio no puede ser inferior a 0. Retorna 400 Bad Request."
+						"description": "Prueba de autenticación fallida: contraseña incorrecta. Retorna 401 Unauthorized."
 					},
 					"response": []
 				},
 				{
-					"name": "Crear Producto Con Categoría Inexistente (Error 422)",
+					"name": "Crear Curso Duración Inválida (Error 400)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -342,37 +367,46 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Producto Huérfano\",\n    \"price\": 1000.00,\n    \"stock\": 5,\n    \"category_id\": 999\n}"
+							"raw": "{\n    \"title\": \"Curso Inválido\",\n    \"duration_hours\": 0,\n    \"instructor\": \"SENA\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/products",
+							"raw": "{{base_url}}/courses",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"products"
+								"courses"
 							]
 						},
-						"description": "Prueba de validación: la categoría asignada debe existir. Retorna 422 Unprocessable Entity."
+						"description": "Prueba de validación: la duración debe ser mayor que cero. Retorna 400 Bad Request."
 					},
 					"response": []
 				},
 				{
-					"name": "Eliminar Categoría Con Productos (Error 400)",
+					"name": "Crear Curso Título Duplicado (Error 409)",
 					"request": {
-						"method": "DELETE",
-						"header": [],
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Desarrollo de APIs con PHP\",\n    \"duration_hours\": 10,\n    \"instructor\": \"SENA\"\n}"
+						},
 						"url": {
-							"raw": "{{base_url}}/categories/1",
+							"raw": "{{base_url}}/courses",
 							"host": [
 								"{{base_url}}"
 							],
 							"path": [
-								"categories",
-								"1"
+								"courses"
 							]
 						},
-						"description": "Prueba de integridad referencial: no se puede eliminar la categoría 'Tecnología' (ID: 1) porque tiene productos asociados. Retorna 400 Bad Request."
+						"description": "Prueba de unicidad: el título del curso ya está registrado en la base de datos. Retorna 409 Conflict."
 					},
 					"response": []
 				}

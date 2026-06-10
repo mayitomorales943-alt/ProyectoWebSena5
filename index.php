@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // 2. Include required files
 require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/controllers/CategoryController.php';
-require_once __DIR__ . '/controllers/ProductController.php';
+require_once __DIR__ . '/controllers/UserController.php';
+require_once __DIR__ . '/controllers/CourseController.php';
 
 // 3. Connect to Database
 $database = new Database();
@@ -34,10 +34,21 @@ if ($apiPos === false) {
     http_response_code(200);
     echo json_encode([
         "status" => "success",
-        "message" => "Bienvenido a la API REST de Inventario (SENA GA7-220501096-AA5-EV03).",
+        "message" => "Bienvenido a la API REST de la Plataforma Educativa (SENA GA7-220501096-AA5-EV03).",
         "endpoints_disponibles" => [
-            "Categorías" => "/api/categories",
-            "Productos" => "/api/products"
+            "Autenticación y Usuarios" => [
+                "Registro (POST)" => "/api/users/register",
+                "Inicio de sesión (POST)" => "/api/users/login",
+                "Actualizar Perfil (PUT)" => "/api/users/{id}",
+                "Ver Perfil (GET)" => "/api/users/{id}"
+            ],
+            "Cursos" => [
+                "Listar todos (GET)" => "/api/courses",
+                "Ver detalle (GET)" => "/api/courses/{id}",
+                "Crear (POST)" => "/api/courses",
+                "Actualizar (PUT)" => "/api/courses/{id}",
+                "Eliminar (DELETE)" => "/api/courses/{id}"
+            ]
         ],
         "autor" => "Aprendiz SENA"
     ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
@@ -56,37 +67,42 @@ $data = json_decode(file_get_contents("php://input"), true);
 
 // 5. Routing Logic
 switch ($resource) {
-    case 'categories':
-        $categoryController = new CategoryController($db);
+    case 'users':
+        $userController = new UserController($db);
         
-        if ($method === 'GET') {
-            if ($id !== null) {
-                $categoryController->getOne($id);
-            } else {
-                $categoryController->getAll();
-            }
-        } elseif ($method === 'POST') {
-            $categoryController->create($data);
-        } elseif ($method === 'PUT') {
-            if ($id !== null) {
-                $categoryController->update($id, $data);
+        if ($method === 'POST') {
+            if ($id === 'register') {
+                $userController->register($data);
+            } elseif ($id === 'login') {
+                $userController->login($data);
             } else {
                 header('Content-Type: application/json; charset=UTF-8');
                 http_response_code(400);
                 echo json_encode([
                     "status" => "error",
-                    "message" => "Se requiere especificar el ID de la categoría a actualizar en la URL. Ej: /api/categories/{id}"
+                    "message" => "Acción no válida para usuarios. Use '/api/users/register' o '/api/users/login'."
                 ], JSON_UNESCAPED_UNICODE);
             }
-        } elseif ($method === 'DELETE') {
-            if ($id !== null) {
-                $categoryController->delete($id);
+        } elseif ($method === 'GET') {
+            if ($id !== null && is_numeric($id)) {
+                $userController->getOne((int)$id);
             } else {
                 header('Content-Type: application/json; charset=UTF-8');
                 http_response_code(400);
                 echo json_encode([
                     "status" => "error",
-                    "message" => "Se requiere especificar el ID de la categoría a eliminar en la URL. Ej: /api/categories/{id}"
+                    "message" => "Se requiere especificar el ID del usuario en la URL. Ej: /api/users/{id}"
+                ], JSON_UNESCAPED_UNICODE);
+            }
+        } elseif ($method === 'PUT') {
+            if ($id !== null && is_numeric($id)) {
+                $userController->update((int)$id, $data);
+            } else {
+                header('Content-Type: application/json; charset=UTF-8');
+                http_response_code(400);
+                echo json_encode([
+                    "status" => "error",
+                    "message" => "Se requiere especificar el ID del usuario a actualizar en la URL. Ej: /api/users/{id}"
                 ], JSON_UNESCAPED_UNICODE);
             }
         } else {
@@ -99,37 +115,37 @@ switch ($resource) {
         }
         break;
 
-    case 'products':
-        $productController = new ProductController($db);
+    case 'courses':
+        $courseController = new CourseController($db);
 
         if ($method === 'GET') {
             if ($id !== null) {
-                $productController->getOne($id);
+                $courseController->getOne($id);
             } else {
-                $productController->getAll();
+                $courseController->getAll();
             }
         } elseif ($method === 'POST') {
-            $productController->create($data);
+            $courseController->create($data);
         } elseif ($method === 'PUT') {
             if ($id !== null) {
-                $productController->update($id, $data);
+                $courseController->update($id, $data);
             } else {
                 header('Content-Type: application/json; charset=UTF-8');
                 http_response_code(400);
                 echo json_encode([
                     "status" => "error",
-                    "message" => "Se requiere especificar el ID del producto a actualizar en la URL. Ej: /api/products/{id}"
+                    "message" => "Se requiere especificar el ID del curso a actualizar en la URL. Ej: /api/courses/{id}"
                 ], JSON_UNESCAPED_UNICODE);
             }
         } elseif ($method === 'DELETE') {
             if ($id !== null) {
-                $productController->delete($id);
+                $courseController->delete($id);
             } else {
                 header('Content-Type: application/json; charset=UTF-8');
                 http_response_code(400);
                 echo json_encode([
                     "status" => "error",
-                    "message" => "Se requiere especificar el ID del producto a eliminar en la URL. Ej: /api/products/{id}"
+                    "message" => "Se requiere especificar el ID del curso a eliminar en la URL. Ej: /api/courses/{id}"
                 ], JSON_UNESCAPED_UNICODE);
             }
         } else {
@@ -148,7 +164,7 @@ switch ($resource) {
         http_response_code(404);
         echo json_encode([
             "status" => "error",
-            "message" => "Recurso no encontrado. Los recursos válidos son '/api/categories' y '/api/products'."
+            "message" => "Recurso no encontrado. Los recursos válidos son '/api/users' y '/api/courses'."
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         break;
 }
