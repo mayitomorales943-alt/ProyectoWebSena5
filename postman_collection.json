@@ -1,0 +1,389 @@
+{
+	"info": {
+		"_postman_id": "7bf31742-88ad-48b4-934c-687eb8f16c14",
+		"name": "Inventario API - SENA",
+		"description": "Colección de peticiones Postman para probar el sistema de inventario de Productos y Categorías. Diseñada para cumplir con la evidencia GA7-220501096-AA5-EV04.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Categorías",
+			"item": [
+				{
+					"name": "Listar Categorías",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories"
+							]
+						},
+						"description": "Obtiene la lista completa de categorías en la base de datos."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Categoría por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories",
+								"1"
+							]
+						},
+						"description": "Obtiene los detalles de una única categoría pasando su ID en la URL."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Categoría",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Deportes\",\n    \"description\": \"Artículos deportivos, ropa para ejercicio y accesorios.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories"
+							]
+						},
+						"description": "Registra una nueva categoría en el sistema. El nombre es obligatorio y debe ser único."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Categoría",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Deportes y Recreación\",\n    \"description\": \"Artículos para deportes y actividades al aire libre.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories/4",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories",
+								"4"
+							]
+						},
+						"description": "Actualiza el nombre y/o la descripción de una categoría existente."
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Categoría",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories/4",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories",
+								"4"
+							]
+						},
+						"description": "Elimina una categoría del sistema siempre y cuando no tenga productos asociados (debido a la clave foránea)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Productos",
+			"item": [
+				{
+					"name": "Listar Productos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products"
+							]
+						},
+						"description": "Obtiene la lista completa de productos junto con los detalles de su categoría."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Producto por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						},
+						"description": "Obtiene la información de un producto específico mediante su ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Producto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Balón de Fútbol N°5\",\n    \"description\": \"Balón de fútbol profesional de cuero sintético.\",\n    \"price\": 120000.00,\n    \"stock\": 30,\n    \"category_id\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products"
+							]
+						},
+						"description": "Crea un producto en el sistema, validando que el precio y el stock sean correctos y que la categoría exista."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Producto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Smartphone Samsung Galaxy S23 (Oferta)\",\n    \"description\": \"Teléfono inteligente con 256GB de almacenamiento en promoción.\",\n    \"price\": 3199000.00,\n    \"stock\": 10,\n    \"category_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						},
+						"description": "Actualiza la información de un producto existente."
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Producto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"5"
+							]
+						},
+						"description": "Elimina permanentemente un producto de la base de datos."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pruebas de Validación y Error",
+			"item": [
+				{
+					"name": "Crear Categoría Sin Nombre (Error 400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"\",\n    \"description\": \"Categoría vacía\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories"
+							]
+						},
+						"description": "Prueba de validación: el nombre no puede ser vacío. Retorna 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Categoría Duplicada (Error 409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Tecnología\",\n    \"description\": \"Duplicando categoría existente\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories"
+							]
+						},
+						"description": "Prueba de validación: el nombre de la categoría es único. Retorna 409 Conflict."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Producto Con Precio Negativo (Error 400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Mala Prueba\",\n    \"price\": -50.50,\n    \"stock\": 10,\n    \"category_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products"
+							]
+						},
+						"description": "Prueba de validación: el precio no puede ser inferior a 0. Retorna 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Producto Con Categoría Inexistente (Error 422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Producto Huérfano\",\n    \"price\": 1000.00,\n    \"stock\": 5,\n    \"category_id\": 999\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products"
+							]
+						},
+						"description": "Prueba de validación: la categoría asignada debe existir. Retorna 422 Unprocessable Entity."
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Categoría Con Productos (Error 400)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"categories",
+								"1"
+							]
+						},
+						"description": "Prueba de integridad referencial: no se puede eliminar la categoría 'Tecnología' (ID: 1) porque tiene productos asociados. Retorna 400 Bad Request."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		}
+	]
+}
