@@ -1,112 +1,126 @@
-# Proyecto: API REST de Plataforma Educativa
+# API REST - Sistema de Autenticación de Usuarios
+## Proyecto SENA: GA7-220501096-AA5-EV03 / AA5-EV04
 
-Este proyecto corresponde a las actividades de aprendizaje **GA7-220501096-AA5-EV03 (Diseño y desarrollo de servicios web)** y **GA7-220501096-AA5-EV04 (API del proyecto)** del Servicio Nacional de Aprendizaje (SENA).
+API REST desarrollada en **PHP nativo** con **PDO** y **MySQL**, que implementa dos módulos:
 
-Se ha desarrollado una API REST en **PHP nativo** utilizando **PDO** para conectarse a una base de datos **MySQL**. La API gestiona una plataforma educativa dividida en dos módulos principales e interconectados:
-1. **Usuarios (Users y Autenticación)**: Permite el registro de usuarios, el inicio de sesión y la personalización/actualización de perfil (cambio de nombre y contraseña con cifrado seguro).
-2. **Cursos (Courses)**: Permite la administración (CRUD completo) de los cursos disponibles en la plataforma.
+1. **Módulo 1 — Registro**: Permite crear una cuenta de usuario con validación de datos y cifrado de contraseña.
+2. **Módulo 2 — Inicio de Sesión (Login)**: Verifica las credenciales del usuario contra la base de datos con cifrado seguro.
 
 ---
 
 ## Estructura del Proyecto
 
-La estructura del proyecto sigue un patrón de Controlador Frontal (Front Controller) limpio y estructurado:
-
 ```text
 proyecto diseño API/
 │
 ├── config/
-│   └── database.php         # Configuración y conexión PDO a la base de datos MySQL
+│   └── database.php        # Conexión PDO a MySQL
 │
 ├── controllers/
-│   ├── UserController.php   # Lógica, validaciones y cifrado del módulo de Usuarios
-│   └── CourseController.php # Lógica y validaciones CRUD del módulo de Cursos
+│   └── UserController.php  # Lógica de Registro y Login con validaciones
 │
-├── .htaccess                # Reescritura de URL automática para Apache (XAMPP)
-├── .gitignore               # Configuración de archivos ignorados por Git
-├── database.sql             # Script SQL para la creación de la base de datos y datos de prueba
-├── index.php                # Enrutador principal (Front Controller) y cabeceras CORS
-├── API_DOCUMENTATION.md     # Documentación técnica detallada de los endpoints
-├── TEST_DOCUMENTATION.md    # Guía detallada para realizar las pruebas con Postman
-├── postman_collection.json  # Colección de Postman lista para importar y probar
-└── README.md                # Este archivo de instrucciones generales
+├── .htaccess               # Reescritura de URL para Apache (XAMPP)
+├── database.sql            # Script para crear la base de datos y datos de prueba
+├── index.php               # Enrutador principal (Front Controller)
+├── postman_collection.json # Colección de Postman con 12 casos de prueba
+├── API_DOCUMENTATION.md    # Documentación técnica de los endpoints
+├── TEST_DOCUMENTATION.md   # Guía de pruebas con Postman
+└── README.md               # Este archivo
 ```
 
 ---
 
-## Requisitos Previos
+## Requisitos para ejecutar el proyecto
 
-1. Servidor local como **XAMPP** (con Apache y MySQL habilitados).
-2. **Git** para el control de versiones.
-3. Herramienta **Postman** para probar los servicios web.
+- **XAMPP** instalado (con MySQL activo)
+- **Postman** para probar los endpoints
+- No se requiere ninguna dependencia adicional (sin Composer, sin frameworks)
 
 ---
 
-## Instrucciones de Instalación y Configuración
+## Pasos de instalación
 
-### 1. Clonación o Copiado del Proyecto
-Si vas a colocar el proyecto dentro del servidor local de XAMPP para que funcione de forma nativa a través de Apache:
-* Copia la carpeta `proyecto diseño API` dentro de `C:\xampp\htdocs\`.
-* Gracias al archivo `.htaccess` incluido, la URL base local en Apache será de forma directa:
-  `http://localhost/proyecto%20diseño%20API/api/`
+### PASO 1 — Extraer el proyecto
 
-*Nota: Alternativamente, puedes usar el servidor web embebido de PHP ejecutando el siguiente comando desde la terminal dentro de esta carpeta:*
+Descomprime el archivo `.rar` en cualquier carpeta. Por ejemplo:
+```
+C:\Users\TuNombre\Documents\proyecto diseño API\
+```
+
+---
+
+### PASO 2 — Importar la base de datos
+
+1. Abre **XAMPP Control Panel** e inicia **MySQL** (botón `Start`).
+2. Abre el navegador y ve a: `http://localhost/phpmyadmin`
+3. Haz clic en la pestaña **SQL** (parte superior).
+4. Abre el archivo `database.sql` con el Bloc de notas, **copia todo el contenido** y pégalo en phpMyAdmin.
+5. Haz clic en **Continuar** (o **Go**).
+6. Verás que se crea la base de datos `educational_db` con la tabla `users` y 2 usuarios de prueba.
+
+---
+
+### PASO 3 — Iniciar el servidor PHP
+
+Abre una ventana de **PowerShell** o **Símbolo del sistema (CMD)** dentro de la carpeta del proyecto y ejecuta:
+
 ```bash
 C:\xampp\php\php.exe -S localhost:8000 index.php
 ```
-*Si utilizas el servidor embebido, la URL base será: `http://localhost:8000/api/`*
 
-### 2. Configuración de la Base de Datos
-1. Abre **XAMPP Control Panel** e inicia los servicios de **Apache** y **MySQL**.
-2. Ve a phpMyAdmin (`http://localhost/phpmyadmin/`).
-3. Haz clic en la pestaña **SQL**.
-4. Copia y pega el contenido del archivo `database.sql` de este proyecto y presiona **Continuar** (o importa el archivo directamente).
-5. Esto creará la base de datos `educational_db`, las tablas `users` y `courses`, y cargará algunos datos iniciales de prueba (incluyendo contraseñas cifradas con `password_hash`).
+Dejarás esa ventana abierta mientras haces las pruebas. Verás:
+```
+PHP 8.x Development Server started at http://localhost:8000
+```
 
-### 3. Verificar Funcionamiento
-Para comprobar que la API funciona correctamente y el servidor está respondiendo, realiza una petición GET desde tu navegador o Postman a:
-* Si usas XAMPP Apache: `http://localhost/proyecto%20diseño%20API/`
-* Si usas el servidor embebido: `http://localhost:8000/`
+> **Alternativa con Apache:** Copia la carpeta dentro de `C:\xampp\htdocs\` y usa la URL:
+> `http://localhost/proyecto diseño API/api/`
 
-Deberías obtener la respuesta JSON de bienvenida:
+---
+
+### PASO 4 — Verificar que funciona
+
+Abre el navegador y ve a:
+```
+http://localhost:8000/
+```
+
+Debes ver esta respuesta JSON:
 ```json
 {
     "status": "success",
-    "message": "Bienvenido a la API REST de la Plataforma Educativa (SENA GA7-220501096-AA5-EV03).",
-    "endpoints_disponibles": {
-        "Autenticación y Usuarios": {
-            "Registro (POST)": "/api/users/register",
-            "Inicio de sesión (POST)": "/api/users/login",
-            "Actualizar Perfil (PUT)": "/api/users/{id}",
-            "Ver Perfil (GET)": "/api/users/{id}"
-        },
-        "Cursos": {
-            "Listar todos (GET)": "/api/courses",
-            "Ver detalle (GET)": "/api/courses/{id}",
-            "Crear (POST)": "/api/courses",
-            "Actualizar (PUT)": "/api/courses/{id}",
-            "Eliminar (DELETE)": "/api/courses/{id}"
-        }
-    },
-    "autor": "Aprendiz SENA"
+    "message": "API REST - Sistema de Autenticación (SENA GA7-220501096-AA5-EV03)",
+    "modulos": {
+        "Módulo 1 - Registro": "POST /api/register",
+        "Módulo 2 - Inicio de Sesión": "POST /api/login"
+    }
 }
 ```
 
 ---
 
-## Control de Versiones (Git)
+### PASO 5 — Importar y probar en Postman
 
-El proyecto ya está inicializado como un repositorio Git. Puedes verificar el estado de los archivos y realizar tus propios commits:
+1. Abre **Postman**.
+2. Clic en **Import** (esquina superior izquierda).
+3. Selecciona el archivo `postman_collection.json` de la carpeta del proyecto.
+4. Aparecerá la colección **"API Autenticación - SENA GA7-220501096-AA5-EV04"** con 12 peticiones listas.
+5. Ejecuta cada petición en orden para ver los resultados.
 
-```bash
-# Ver el estado de los archivos
-git status
+---
 
-# Agregar todos los cambios realizados
-git add .
+## Endpoints disponibles
 
-# Registrar un commit explicativo
-git commit -m "Corrección de ejecución: Reescritura con .htaccess y adaptación de API a Plataforma Educativa"
-```
+| Módulo | Método | URL |
+|---|---|---|
+| Registro | `POST` | `http://localhost:8000/api/register` |
+| Login | `POST` | `http://localhost:8000/api/login` |
 
-Consulte el archivo `API_DOCUMENTATION.md` para conocer las especificaciones de cada recurso y `TEST_DOCUMENTATION.md` para la guía detallada de pruebas.
+---
+
+## Usuarios de prueba (ya cargados en la BD)
+
+| Nombre | Email | Contraseña |
+|---|---|---|
+| Administrador | `admin@plataforma.com` | `123456` |
+| Aprendiz SENA | `aprendiz@sena.edu.co` | `123456` |
