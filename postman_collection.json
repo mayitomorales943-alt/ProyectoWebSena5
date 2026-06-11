@@ -1,412 +1,232 @@
 {
 	"info": {
 		"_postman_id": "7bf31742-88ad-48b4-934c-687eb8f16c14",
-		"name": "Plataforma Educativa API - SENA",
-		"description": "Colección de peticiones Postman para probar la API de la plataforma educativa (Usuarios y Cursos). Diseñada para cumplir con la evidencia GA7-220501096-AA5-EV04.",
+		"name": "API Autenticación - SENA GA7-220501096-AA5-EV04",
+		"description": "Colección de pruebas para la API de Registro e Inicio de Sesión. Módulo 1: Registro | Módulo 2: Login.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "Usuarios (Autenticación y Perfil)",
+			"name": "Módulo 1 - Registro de Usuario",
 			"item": [
 				{
-					"name": "Registrar Usuario",
+					"name": "✅ Registro Exitoso",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"name\": \"Carlos Pérez\",\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"carlos123\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/register",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"register"
-							]
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
 						},
-						"description": "Registra un nuevo usuario en la plataforma con contraseña cifrada."
+						"description": "Registra un nuevo usuario correctamente. Respuesta esperada: 201 Created."
 					},
 					"response": []
 				},
 				{
-					"name": "Iniciar Sesión (Login)",
+					"name": "❌ Error - Nombre vacío (400)",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"carlos123\"\n}"
+							"raw": "{\n    \"name\": \"\",\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"carlos123\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/login",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"login"
-							]
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
 						},
-						"description": "Inicia sesión validando las credenciales contra la base de datos."
+						"description": "Validación: el nombre es obligatorio. Respuesta esperada: 400 Bad Request."
 					},
 					"response": []
 				},
 				{
-					"name": "Obtener Perfil por ID",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/users/2",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"2"
-							]
-						},
-						"description": "Obtiene la información pública del perfil del usuario por su ID."
-					},
-					"response": []
-				},
-				{
-					"name": "Actualizar Perfil (Nombre y Contraseña)",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Carlos Pérez Modificado\",\n    \"password\": \"nuevaclave123\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/users/3",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"3"
-							]
-						},
-						"description": "Permite al usuario personalizar su nombre y cambiar su contraseña (se vuelve a cifrar)."
-					},
-					"response": []
-				},
-				{
-					"name": "Login con Nueva Contraseña",
+					"name": "❌ Error - Email con formato inválido (400)",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"nuevaclave123\"\n}"
+							"raw": "{\n    \"name\": \"Carlos Pérez\",\n    \"email\": \"no-es-un-email\",\n    \"password\": \"carlos123\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/login",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"login"
-							]
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
 						},
-						"description": "Valida que el cambio de contraseña se haya realizado correctamente intentando iniciar sesión con la nueva clave."
+						"description": "Validación: el formato del correo debe ser válido. Respuesta esperada: 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "❌ Error - Contraseña menor a 6 caracteres (400)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Carlos Pérez\",\n    \"email\": \"carlos@plataforma.com\",\n    \"password\": \"123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
+						},
+						"description": "Validación: la contraseña debe tener al menos 6 caracteres. Respuesta esperada: 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "❌ Error - Email ya registrado (409)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Otro Usuario\",\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"abcdef\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
+						},
+						"description": "Validación: el correo ya existe en la base de datos. Respuesta esperada: 409 Conflict."
+					},
+					"response": []
+				},
+				{
+					"name": "❌ Error - Contraseña vacía (400)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Carlos Pérez\",\n    \"email\": \"nuevo@test.com\",\n    \"password\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
+						},
+						"description": "Validación: la contraseña es obligatoria. Respuesta esperada: 400 Bad Request."
 					},
 					"response": []
 				}
 			]
 		},
 		{
-			"name": "Cursos",
+			"name": "Módulo 2 - Inicio de Sesión (Login)",
 			"item": [
 				{
-					"name": "Listar Cursos",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/courses",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses"
-							]
-						},
-						"description": "Obtiene la lista completa de cursos en la plataforma."
-					},
-					"response": []
-				},
-				{
-					"name": "Obtener Curso por ID",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/courses/1",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses",
-								"1"
-							]
-						},
-						"description": "Obtiene los detalles de un curso en particular pasando su ID."
-					},
-					"response": []
-				},
-				{
-					"name": "Crear Curso",
+					"name": "✅ Login Exitoso",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"title\": \"Patrones de Diseño de Software\",\n    \"description\": \"Curso sobre patrones de diseño creacionales, estructurales y de comportamiento.\",\n    \"duration_hours\": 35,\n    \"instructor\": \"Juan Pérez\"\n}"
+							"raw": "{\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"123456\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/courses",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses"
-							]
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
 						},
-						"description": "Registra un nuevo curso en la plataforma educativa."
+						"description": "Inicia sesión con credenciales correctas. Respuesta esperada: 200 OK."
 					},
 					"response": []
 				},
 				{
-					"name": "Actualizar Curso",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"title\": \"Patrones de Diseño de Software Avanzado\",\n    \"description\": \"Curso detallado de patrones de diseño avanzados.\",\n    \"duration_hours\": 40,\n    \"instructor\": \"Juan Pérez\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/courses/4",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses",
-								"4"
-							]
-						},
-						"description": "Actualiza la información de un curso existente."
-					},
-					"response": []
-				},
-				{
-					"name": "Eliminar Curso",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/courses/4",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses",
-								"4"
-							]
-						},
-						"description": "Elimina permanentemente un curso de la plataforma."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Pruebas de Validación y Error",
-			"item": [
-				{
-					"name": "Registro Sin Nombre (Error 400)",
+					"name": "❌ Error - Contraseña incorrecta (401)",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"\",\n    \"email\": \"error@plataforma.com\",\n    \"password\": \"123456\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/users/register",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"register"
-							]
-						},
-						"description": "Prueba de validación: el nombre no puede ser vacío. Retorna 400 Bad Request."
-					},
-					"response": []
-				},
-				{
-					"name": "Registro Correo Duplicado (Error 409)",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Otro Aprendiz\",\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"abcdef\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/users/register",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"register"
-							]
-						},
-						"description": "Prueba de validación: el correo ya está registrado en la base de datos (por el usuario de prueba). Retorna 409 Conflict."
-					},
-					"response": []
-				},
-				{
-					"name": "Login Credenciales Incorrectas (Error 401)",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"claveincorrecta\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/login",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"users",
-								"login"
-							]
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
 						},
-						"description": "Prueba de autenticación fallida: contraseña incorrecta. Retorna 401 Unauthorized."
+						"description": "Credenciales incorrectas. Respuesta esperada: 401 Unauthorized."
 					},
 					"response": []
 				},
 				{
-					"name": "Crear Curso Duración Inválida (Error 400)",
+					"name": "❌ Error - Email no registrado (401)",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"title\": \"Curso Inválido\",\n    \"duration_hours\": 0,\n    \"instructor\": \"SENA\"\n}"
+							"raw": "{\n    \"email\": \"noexiste@correo.com\",\n    \"password\": \"123456\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/courses",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses"
-							]
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
 						},
-						"description": "Prueba de validación: la duración debe ser mayor que cero. Retorna 400 Bad Request."
+						"description": "El usuario no existe en la base de datos. Respuesta esperada: 401 Unauthorized."
 					},
 					"response": []
 				},
 				{
-					"name": "Crear Curso Título Duplicado (Error 409)",
+					"name": "❌ Error - Email vacío (400)",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"title\": \"Desarrollo de APIs con PHP\",\n    \"duration_hours\": 10,\n    \"instructor\": \"SENA\"\n}"
+							"raw": "{\n    \"email\": \"\",\n    \"password\": \"123456\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/courses",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"courses"
-							]
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
 						},
-						"description": "Prueba de unicidad: el título del curso ya está registrado en la base de datos. Retorna 409 Conflict."
+						"description": "El email es obligatorio. Respuesta esperada: 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "❌ Error - Contraseña vacía (400)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"aprendiz@sena.edu.co\",\n    \"password\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
+						},
+						"description": "La contraseña es obligatoria. Respuesta esperada: 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "❌ Error - Formato de email inválido (400)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"esto-no-es-email\",\n    \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
+						},
+						"description": "El formato del email debe ser válido. Respuesta esperada: 400 Bad Request."
 					},
 					"response": []
 				}
