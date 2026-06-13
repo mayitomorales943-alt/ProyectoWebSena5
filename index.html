@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma - Autenticación</title>
+  <meta name="description" content="Portal de acceso para iniciar sesión y registrar usuarios." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg: #f3efe8;
+      --surface: #fbf4ea;
+      --surface-soft: #f4ebe0;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #e2d4c5;
+      --primary: #7a9e9f;
+      --primary-dark: #678586;
+      --accent: #b07b57;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      padding: 32px 20px;
+    }
+
+    .shell {
+      width: min(100%, 880px);
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(79, 61, 43, 0.08);
+    }
+
+    .hero {
+      padding: 34px 28px 26px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fbf4ea 0%, #f6efe5 100%);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e6efef;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      max-width: 12ch;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.primary {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .btn.secondary:hover {
+      border-color: #d6c8b7;
+      background: #efe1d2;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .card {
+      padding: 22px 28px;
+      background: #fcf7ef;
+    }
+
+    .card + .card {
+      border-left: 1px solid var(--border);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .card p { font-size: 0.95rem; }
+
+    .footer {
+      padding: 16px 28px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: #f7efe4;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      .hero, .card, .footer { padding-left: 20px; padding-right: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .card + .card { border-left: 0; border-top: 1px solid var(--border); }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="pill">Plataforma</div>
+      <h1>Bienvenido a la plataforma</h1>
+      <p>Elige una opción para continuar.</p>
+
+      <div class="actions">
+        <a class="btn primary" href="login.html">Ir a iniciar sesión</a>
+        <a class="btn secondary" href="register.html">Ir a registrarme</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Login</h2>
+        <p>Ingreso de usuarios con validación directa.</p>
+      </article>
+      <article class="card">
+        <h2>Registro</h2>
+        <p>Creación de cuentas con envío al servidor.</p>
+      </article>
+    </section>
+
+    <div class="footer">Usa los botones superiores para entrar a cada módulo.</div>
+  </main>
+</body>
+</html>

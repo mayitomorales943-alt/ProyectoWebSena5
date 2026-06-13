@@ -22,6 +22,9 @@ class UserController {
     // =====================================================
     public function register($data) {
         $name     = isset($data['name'])     ? trim($data['name'])     : '';
+        if ($name === '' && isset($data['nombre'])) {
+            $name = trim($data['nombre']);
+        }
         $email    = isset($data['email'])    ? trim($data['email'])    : '';
         $password = isset($data['password']) ? $data['password']       : '';
 

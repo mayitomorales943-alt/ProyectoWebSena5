@@ -26,6 +26,22 @@ $db       = $database->getConnection();
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method     = $_SERVER['REQUEST_METHOD'];
 
+// 4.1 Servir páginas estáticas del sitio cuando se navega al proyecto como web
+if ($requestUri === '/' || $requestUri === '/index.php') {
+    header('Content-Type: text/html; charset=UTF-8');
+    readfile(__DIR__ . '/index.html');
+    exit();
+}
+
+if ($requestUri === '/login.html' || $requestUri === '/register.html') {
+    $pagePath = __DIR__ . $requestUri;
+    if (is_file($pagePath)) {
+        header('Content-Type: text/html; charset=UTF-8');
+        readfile($pagePath);
+        exit();
+    }
+}
+
 // 5. Detectar segmento /api/
 $apiPos = strpos($requestUri, '/api/');
 
